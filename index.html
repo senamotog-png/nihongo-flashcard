@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<meta name="description" content="Flashcard kosakata bahasa Jepang JLPT N5 sampai N3.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Nihongo Flashcard</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0}header{background:#172554;color:white;padding:22px 18px 26px}
+header h1{font-size:1.45rem;margin:0 0 5px}header p{margin:0;color:#dbeafe;font-size:.9rem}
+main{max-width:720px;margin:auto;padding:16px}.panel{background:white;border:1px solid #e4e8f0;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 4px 16px #1725540a}
+label{font-size:.85rem;font-weight:650;display:block;margin-bottom:7px}
+select,button{font:inherit;border-radius:12px;padding:12px;border:1px solid #d5dbea;background:white;color:#172033}
+select{width:100%;margin-bottom:12px}
+button{cursor:pointer;font-weight:650}button.primary{background:#1d4ed8;color:white;border-color:#1d4ed8}
+button:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+#card{min-height:245px;width:100%;border:1px solid #dce3f0;border-radius:20px;background:linear-gradient(145deg,#fff,#f3f6ff);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;margin:12px 0}
+#kanji{font-size:clamp(2.8rem,12vw,4.2rem);font-weight:750;line-height:1.3}
+#reading{font-size:1.35rem;color:#52627d;margin-top:8px}
+#meaning{font-size:1.7rem;font-weight:750;color:#1d4ed8}
+.hint{color:#758198;font-size:.8rem;margin-top:18px}
+.meta{display:flex;justify-content:space-between;color:#667085;font-size:.83rem;gap:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.small{font-size:.82rem;color:#68758c;line-height:1.5}
+#categoryList{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{padding:8px 11px;border-radius:99px;background:#eef2ff;border:1px solid #dbe4ff;color:#25418a;font-size:.82rem}
+footer{text-align:center;padding:8px 16px 28px;color:#7b8495;font-size:.78rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>日本語 Nihongo Flashcard</h1><p>Belajar kosakata Jepang N5 · N4 · N3</p></header>
+<main>
+<section class="panel">
+<label for="level">Pilih level</label><select id="level"></select>
+<label for="category">Pilih bab / kategori</label><select id="category"></select>
+<div class="small" id="categoryInfo"></div>
+<div id="categoryList"></div>
+</section>
+<section class="panel">
+<div class="meta"><span id="position">Kartu 0 dari 0</span><span id="knownCount">Dikuasai: 0</span></div>
+<button id="card" aria-label="Balik kartu">
+  <div id="kanji">食べる</div><div id="reading">たべる</div><div id="meaning" class="hidden">Makan</div>
+  <div class="hint" id="hint">Ketuk kartu untuk melihat arti</div>
+</button>
+<div class="actions">
+<button id="prev">← Sebelumnya</button><button id="next" class="primary">Berikutnya →</button>
+<button id="shuffle">Acak kartu</button><button id="mark">✓ Sudah hafal</button>
+</div>
+<p class="small">Tips: coba baca kanji dan hiragananya sebelum membalik kartu. Tandai “Sudah hafal” jika kamu sudah mengingat artinya.</p>
+</section>
+<section class="panel">
+<strong>Progres belajar</strong>
+<p class="small" id="progressText">Belum ada kartu yang ditandai.</p>
+<div class="row"><button id="reset">Reset progres bab ini</button><button id="install" class="primary hidden">Pasang aplikasi</button></div>
+</section>
+</main>
+<footer>Data contoh awal. Kosakata dapat dikembangkan per bab dan level. Progres tersimpan di perangkat ini.</footer>
+<script src="app.js"></script>
+</body></html>
